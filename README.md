@@ -4,6 +4,8 @@
 *A custom 3x3 Rubik's Cube pattern with an interactive 3D guide (in Bengali).*
 
 ## ✨ ফিচার / Features
+- এক ক্লিকে Light/Dark থিম
+- ৭টা প্যাটার্ন: আমার ডিজাইন, Checkerboard, Six Spots, Cube in Cube, Cube ×3, Anaconda, Superflip
 - ঘুরিয়ে দেখার মতো 3D কিউব (Rotatable 3D model)
 - ১২টা চাল ধাপে ধাপে বা একটানা (Step-by-step and auto play)
 - ৬টা পাশের সমতল ছবি (Flat view of all faces)

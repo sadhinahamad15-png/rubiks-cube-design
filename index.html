@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>আমার রুবিক্স কিউব ডিজাইন</title>
+<title>রুবিক্স কিউব প্যাটার্ন</title>
 <meta name="claude:search" content="A 3x3 Rubik's Cube pattern shown as a rotatable 3D model. Step or play through 12 moves from a solved cube to the design, with each move explained in Bengali and a flat view of all six faces.">
 <style>
 :root{color-scheme:light;--bg:#f4f4f1;--card:#fff;--fg:#1b1b1b;--mut:#666;--line:#ddd;--acc:#2456d6;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -19,22 +19,25 @@ button{flex:1;font:inherit;padding:10px 4px;border:1px solid var(--line);border-
 button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
 #say{text-align:center;color:var(--fg);min-height:3em;font-weight:600}
 #moves{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#pats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#pats button{flex:1 0 30%}
+#theme{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:46px;height:46px;border-radius:50%;padding:0;font-size:1.3rem;z-index:20;box-shadow:0 2px 8px #0004}h1{padding-right:56px}
 #net{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .face{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#111;padding:2px;border-radius:4px}
 .face b{aspect-ratio:1;border-radius:2px}
 h2{font-size:1rem;margin:20px 0 4px}
-</style></head><body><main>
-<h1>আমার রুবিক্স কিউব ডিজাইন</h1>
+</style></head><body><button id="theme" aria-label="থিম বদলাও"></button><main>
+<h1>রুবিক্স কিউব প্যাটার্ন</h1><div id="pats"></div>
 <p><b>শুরুতে:</b> মেলানো কিউব, সাদা উপরে, সবুজ সামনে (লাল থাকবে ডানে)। পুরো সময় এভাবেই ধরে রাখো।</p>
 <div id="stage"><div id="scene"></div></div>
 <p style="text-align:center">আঙুল দিয়ে টেনে ঘুরিয়ে দেখো</p>
 <div id="say"></div>
 <div class="row"><button id="prev">◀ আগের</button><button id="play">▶ চালাও</button><button id="next">পরের ▶</button></div>
 <div class="row"><button id="start">মেলানো থেকে শুরু</button><button id="end">পুরো ডিজাইন</button></div>
-<h2>১২টা চাল (৪টা করে মনে রাখো)</h2><div id="moves"></div>
+<h2 id="mh"></h2><div id="moves"></div>
 <h2>৬টা পাশ</h2><div id="net"></div>
 </main><script>
-const ALG="F B R' L' F B D U L' R' D U".split(' ');
+const PAT=[["আমার ডিজাইন", "F B R' L' F B D U L' R' D U"], ["Checkerboard", "R2 L2 U2 D2 F2 B2"], ["Six Spots", "U D' R L' F B' U D'"], ["Cube in Cube", "F L F U' R U F2 L2 U' L' B D' B' L2 U"], ["Cube ×3", "U' L' U' F' R2 B' R F U B2 U B' L U' F U R F'"], ["Anaconda", "L U B' U' R L' B R' F B' D R D' F'"], ["Superflip", "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2"]];
+let ALG=PAT[0][1].split(' ');
 const N={U:[0,1,0],R:[1,0,0],F:[0,0,1],D:[0,-1,0],L:[-1,0,0],B:[0,0,-1]};
 const AX={U:[[1,0,0],[0,0,1]],R:[[0,0,-1],[0,-1,0]],F:[[1,0,0],[0,-1,0]],D:[[1,0,0],[0,0,-1]],L:[[0,0,1],[0,-1,0]],B:[[-1,0,0],[0,-1,0]]};
 const COL={U:'#f4f4f4',R:'#d0122d',F:'#00a94f',D:'#ffd500',L:'#ff7a00',B:'#0057c2'};
@@ -52,10 +55,10 @@ function turn(c,m,t){const n=N[m[0]];if(dot(c.p,n)<.5)return c;return{p:rot(c.p,
 const round=c=>{for(const k in c)c[k]=c[k].map(Math.round);return c};
 function place(el,c){const f=v=>[v[0],-v[1],v[2]];const T=f(c.p.map((q,k)=>q*S+c.n[k]*S/2));
  el.style.transform='matrix3d('+[...f(c.u),0,...f(c.v),0,...f(c.n),0,...T,1].map(q=>q.toFixed(4))+')'}
-let step=12,busy=false,playing=false;
+let step=ALG.length,busy=false,playing=false;
 function state(i){faces.forEach(o=>{let c=o.home;for(let k=0;k<i;k++)c=round({...turn(c,ALG[k],angle(ALG[k]))});o.c=c})}
 function ui(){
- $('say').textContent=step==0?'মেলানো কিউব। “পরের” চাপো।':'চাল '+step+'/12: '+ALG[step-1]+' — '+NAME[ALG[step-1][0]]+' পাশ, '+(ALG[step-1][1]?'ঘড়ির কাঁটার উল্টো দিকে':'ঘড়ির কাঁটার দিকে')+(step==12?' ✓ ডিজাইন তৈরি':'');
+ $('say').textContent=step==0?'মেলানো কিউব। “পরের” চাপো।':'চাল '+step+'/'+ALG.length+': '+ALG[step-1]+' — '+NAME[ALG[step-1][0]]+' পাশ, '+(ALG[step-1][1]?'ঘড়ির কাঁটার উল্টো দিকে':'ঘড়ির কাঁটার দিকে')+(step==ALG.length?' ✓ ডিজাইন তৈরি':'');
  [...$('moves').children].forEach((b,i)=>b.className=i==step-1?'on':'');
  const net=$('net');net.innerHTML='';
  const order=[null,'U',null,null,'L','F','R','B',null,'D',null,null];
@@ -63,19 +66,26 @@ function ui(){
   faces.forEach(o=>{if(o.col&&dot(o.c.n,N[f])==1){const a=dot(o.c.p,AX[f][0]),b=dot(o.c.p,AX[f][1]);cells[(b+1)*3+a+1]=o.col}});
   d.innerHTML=cells.map(c=>'<b style="background:'+COL[c]+'"></b>').join('')}net.appendChild(d)}}
 function show(i){step=i;state(i);faces.forEach(o=>place(o.el,o.c));ui()}
-function go(to){return new Promise(res=>{if(busy||to<0||to>12)return res();busy=true;
+function go(to){return new Promise(res=>{if(busy||to<0||to>ALG.length)return res();busy=true;
  const fwd=to>step,m=ALG[fwd?step:step-1],a=angle(m)*(fwd?1:-1);state(step);let t0;
  requestAnimationFrame(function fr(t){t0??=t;const k=Math.min(1,(t-t0)/450);faces.forEach(o=>place(o.el,turn(o.c,m,a*k)));
   if(k<1)requestAnimationFrame(fr);else{busy=false;show(to);res()}})})}
 const stop=()=>{playing=false;$('play').textContent='▶ চালাও'};
 $('prev').onclick=()=>{stop();go(step-1)};$('next').onclick=()=>{stop();go(step+1)};
-$('start').onclick=()=>{stop();if(!busy)show(0)};$('end').onclick=()=>{stop();if(!busy)show(12)};
-$('play').onclick=async()=>{if(playing)return stop();if(busy)return;if(step==12)show(0);playing=true;$('play').textContent='❚❚ থামাও';
- while(playing&&step<12){await go(step+1);await new Promise(r=>setTimeout(r,600))}stop()};
+$('start').onclick=()=>{stop();if(!busy)show(0)};$('end').onclick=()=>{stop();if(!busy)show(ALG.length)};
+$('play').onclick=async()=>{if(playing)return stop();if(busy)return;if(step==ALG.length)show(0);playing=true;$('play').textContent='❚❚ থামাও';
+ while(playing&&step<ALG.length){await go(step+1);await new Promise(r=>setTimeout(r,600))}stop()};
+function pick(n){stop();if(busy)return;ALG=PAT[n][1].split(' ');$('mh').textContent=ALG.length+'টা চাল';$('moves').innerHTML='';
 ALG.forEach((m,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+m;b.onclick=()=>{stop();if(!busy)show(i+1)};$('moves').appendChild(b)});
+[...$('pats').children].forEach((b,i)=>b.className=i==n?'on':'');show(ALG.length)}
+PAT.forEach((p,n)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>pick(n);$('pats').appendChild(b)});
 let yaw=-35,pitch=-28,last=null;const view=()=>$('scene').style.transform='rotateX('+pitch+'deg) rotateY('+yaw+'deg)';
 $('stage').onpointerdown=e=>{last=[e.clientX,e.clientY];$('stage').setPointerCapture(e.pointerId)};
 $('stage').onpointermove=e=>{if(!last)return;yaw+=(e.clientX-last[0])*.6;pitch-=(e.clientY-last[1])*.6;last=[e.clientX,e.clientY];view()};
 $('stage').onpointerup=$('stage').onpointercancel=()=>last=null;
-view();show(12);
+function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t=='dark'?'☀️':'🌙'}
+let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('theme').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';theme(t);try{localStorage.setItem('theme',t)}catch(e){}};
+view();pick(0);
 </script></body></html>
