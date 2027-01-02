@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rubik's Cube Patterns</title>
+<meta name="claude:search" content="A 3x3 Rubik's Cube pattern shown as a rotatable 3D model. Step or play through 12 moves from a solved cube to the design, with each move explained in Bengali and a flat view of all six faces.">
+<style>
+:root{color-scheme:dark;--bg:#121314;--card:#1c1e20;--line:#2c2f32;--fg:#f2f3f3;--mut:#9ba1a6;--g:#2FB463;--r:#E0181B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Noto Sans Bengali',system-ui,sans-serif;line-height:1.5}
+main{max-width:460px;margin:auto;padding:16px}h1{font-size:1.45rem;margin:0 0 12px;padding-bottom:8px;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--g),var(--r)) 1}
+p{margin:4px 0;color:var(--mut)}h2{font-size:1rem;margin:22px 0 6px;color:var(--g)}
+#stage{height:300px;perspective:900px;position:relative;touch-action:none;cursor:grab;overflow:hidden;border-radius:18px;margin-top:10px;background:radial-gradient(circle at 50% 55%,#2fb46333,transparent 62%),var(--card)}
+#scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.f{position:absolute;width:56px;height:56px;left:-28px;top:-28px;background:#111;backface-visibility:hidden}
+.f i{position:absolute;inset:3px;border-radius:7px}
+.row,#speed{display:flex;gap:6px;margin:8px 0;align-items:center}
+#speed span{color:var(--mut);font-size:.85rem}#speed button{padding:6px 0;font-size:.85rem;border-radius:20px}
+button{flex:1;font:inherit;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);cursor:pointer}
+button:active{transform:scale(.96)}
+button.on{background:var(--g);color:#06140b;border-color:var(--g);font-weight:700}
+#play{background:var(--r);border-color:var(--r);color:#fff;font-weight:700}
+#say{text-align:center;min-height:3em;font-weight:600;margin-top:6px}
+#pats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#pats button{flex:1 0 30%}
+#moves{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#net{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.face{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000;padding:2px;border-radius:6px}
+.face b{aspect-ratio:1;border-radius:3px}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f5f5;--card:#fff;--line:#dde0e2;--fg:#121314;--mut:#5c6368}
+:root[data-theme=light] h2{color:#1d7d43}
+#theme{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:5;flex:none;width:42px;height:42px;padding:0;border-radius:50%;font-size:1.15rem}
+h1{padding-right:50px}
+
+body{min-height:100vh;background:radial-gradient(120% 38% at 70% -4%,#2FB46388,#2FB46322 45%,transparent 70%),radial-gradient(70% 30% at -10% 42%,#E0181B40,transparent 70%),radial-gradient(80% 32% at 110% 78%,#E0181B33,transparent 70%),var(--bg);background-attachment:fixed}
+h1{border:0;letter-spacing:.2px}
+button{background:#ffffff0d;border-color:#ffffff1f}
+:root[data-theme=light] button{background:#ffffffcc;border-color:#12131422}
+#pats button.on{background:#2FB46326;color:var(--fg);border-color:#2FB46377;box-shadow:inset 0 -3px 0 var(--g),0 0 14px #2FB46355}
+#stage{background:radial-gradient(60% 45% at 8% 62%,#E0181B55,transparent 70%),radial-gradient(60% 45% at 92% 62%,#2FB46355,transparent 70%),linear-gradient(#121314 72%,#16201b 72%,#121314);border:1px solid #ffffff1a}
+#play,:root[data-theme=light] #play{background:var(--r);border-color:var(--r);box-shadow:0 0 16px #E0181B66}
+button.on,:root[data-theme=light] button.on{background:var(--g);color:#06140b;border-color:var(--g)}
+:root[data-theme=light] #pats button.on{background:#2FB46333;color:#121314}
+.pager#pats{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;margin:0 -4px;padding:4px;scroll-padding:4px}
+.pager#pats::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+#pats .page button{flex:1 0 30%}
+.soon{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:12px;color:var(--mut);min-height:90px}
+#dots{display:flex;justify-content:center;gap:6px;margin:2px 0 8px}
+#dots i{width:7px;height:7px;border-radius:7px;background:var(--line);transition:.2s}#dots i.on{width:20px;background:var(--g)}
+</style></head><body><button id="theme" aria-label="থিম বদলাও"></button><main>
+<h1>Rubik's Cube Patterns</h1><div id="pats" class="pager"></div><div id="dots"></div>
+<p><b>শুরুতে:</b> মেলানো কিউব, সাদা উপরে, সবুজ সামনে (লাল থাকবে ডানে)। পুরো সময় এভাবেই ধরে রাখো।</p>
+<div id="stage"><div id="scene"></div></div>
+<div id="speed"><span>Speed</span></div>
+<p style="text-align:center">আঙুল দিয়ে টেনে ঘুরিয়ে দেখো</p>
+<div id="say"></div>
+<div class="row"><button id="prev">◀ আগের</button><button id="play">▶ চালাও</button><button id="next">পরের ▶</button></div>
+<div class="row"><button id="start">মেলানো থেকে শুরু</button><button id="end">পুরো ডিজাইন</button></div>
+<h2 id="mh"></h2><div id="moves"></div>
+<h2>৬টা পাশ</h2><div id="net"></div>
+</main><script>
+const PAT=[["Diagonal Split", "F B R' L' F B D U L' R' D U"], ["Twisted Chicken Feet", "D' F2 U B' F L R' D' R2 U B' L2 B U' R2 U"], ["Checkerboard", "R2 L2 U2 D2 F2 B2"], ["Six Spots", "U D' R L' F B' U D'"], ["Cube in Cube", "F L F U' R U F2 L2 U' L' B D' B' L2 U"], ["Anaconda", "L U B' U' R L' B R' F B' D R D' F'"], ["Superflip", "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2"]];
+let ALG=PAT[0][1].split(' ');
+const N={U:[0,1,0],R:[1,0,0],F:[0,0,1],D:[0,-1,0],L:[-1,0,0],B:[0,0,-1]};
+const AX={U:[[1,0,0],[0,0,1]],R:[[0,0,-1],[0,-1,0]],F:[[1,0,0],[0,-1,0]],D:[[1,0,0],[0,0,-1]],L:[[0,0,1],[0,-1,0]],B:[[-1,0,0],[0,-1,0]]};
+const COL={U:'#f4f4f4',R:'#d0122d',F:'#00a94f',D:'#ffd500',L:'#ff7a00',B:'#0057c2'};
+const NAME={U:'উপরের',R:'ডান',F:'সামনের',D:'নিচের',L:'বাম',B:'পেছনের'};
+const $=id=>document.getElementById(id),S=56;
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function rot(v,n,t){const c=Math.cos(t),s=Math.sin(t),d=dot(n,v),x=[n[1]*v[2]-n[2]*v[1],n[2]*v[0]-n[0]*v[2],n[0]*v[1]-n[1]*v[0]];return v.map((q,k)=>q*c+x[k]*s+n[k]*d*(1-c))}
+const faces=[];
+for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++)for(const f in N){
+ const el=document.createElement('div');el.className='f';const p=[x,y,z];
+ if(dot(p,N[f])==1)el.innerHTML='<i style="background:'+COL[f]+'"></i>';
+ $('scene').appendChild(el);faces.push({el,home:{p,n:N[f],u:AX[f][0],v:AX[f][1]},col:dot(p,N[f])==1?f:null});}
+const angle=m=>m[1]=='2'?-Math.PI:(m[1]=="'"?1:-1)*Math.PI/2;
+function turn(c,m,t){const n=N[m[0]];if(dot(c.p,n)<.5)return c;return{p:rot(c.p,n,t),n:rot(c.n,n,t),u:rot(c.u,n,t),v:rot(c.v,n,t)}}
+const round=c=>{for(const k in c)c[k]=c[k].map(Math.round);return c};
+function place(el,c){const f=v=>[v[0],-v[1],v[2]];const T=f(c.p.map((q,k)=>q*S+c.n[k]*S/2));
+ el.style.transform='matrix3d('+[...f(c.u),0,...f(c.v),0,...f(c.n),0,...T,1].map(q=>q.toFixed(4))+')'}
+let step=ALG.length,busy=false,playing=false;
+function state(i){faces.forEach(o=>{let c=o.home;for(let k=0;k<i;k++)c=round({...turn(c,ALG[k],angle(ALG[k]))});o.c=c})}
+function ui(){
+ $('say').textContent=step==0?'মেলানো কিউব। “পরের” চাপো।':'চাল '+step+'/'+ALG.length+': '+ALG[step-1]+' — '+NAME[ALG[step-1][0]]+' পাশ, '+(ALG[step-1][1]=='2'?'দুইবার (১৮০°)':ALG[step-1][1]?'ঘড়ির কাঁটার উল্টো দিকে':'ঘড়ির কাঁটার দিকে')+(step==ALG.length?' ✓ ডিজাইন তৈরি':'');
+ [...$('moves').children].forEach((b,i)=>b.className=i==step-1?'on':'');
+ const net=$('net');net.innerHTML='';
+ const order=[null,'U',null,null,'L','F','R','B',null,'D',null,null];
+ for(const f of order){const d=document.createElement('div');if(f){d.className='face';const cells=[];
+  faces.forEach(o=>{if(o.col&&dot(o.c.n,N[f])==1){const a=dot(o.c.p,AX[f][0]),b=dot(o.c.p,AX[f][1]);cells[(b+1)*3+a+1]=o.col}});
+  d.innerHTML=cells.map(c=>'<b style="background:'+COL[c]+'"></b>').join('')}net.appendChild(d)}}
+function show(i){step=i;state(i);faces.forEach(o=>place(o.el,o.c));ui()}
+function go(to){return new Promise(res=>{if(busy||to<0||to>ALG.length)return res();busy=true;
+ const fwd=to>step,m=ALG[fwd?step:step-1],a=angle(m)*(fwd?1:-1);state(step);let t0;
+ requestAnimationFrame(function fr(t){t0??=t;const k=Math.min(1,(t-t0)/(450/spd));faces.forEach(o=>place(o.el,turn(o.c,m,a*k)));
+  if(k<1)requestAnimationFrame(fr);else{busy=false;show(to);res()}})})}
+const stop=()=>{playing=false;$('play').textContent='▶ চালাও'};
+$('prev').onclick=()=>{stop();go(step-1)};$('next').onclick=()=>{stop();go(step+1)};
+$('start').onclick=()=>{stop();if(!busy)show(0)};$('end').onclick=()=>{stop();if(!busy)show(ALG.length)};
+$('play').onclick=async()=>{if(playing)return stop();if(busy)return;if(step==ALG.length)show(0);playing=true;$('play').textContent='❚❚ থামাও';
+ while(playing&&step<ALG.length){await go(step+1);await new Promise(r=>setTimeout(r,600/spd))}stop()};
+function pick(n){stop();if(busy)return;ALG=PAT[n][1].split(' ');$('mh').textContent=ALG.length+'টা চাল';$('moves').innerHTML='';
+ALG.forEach((m,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+m;b.onclick=()=>{stop();if(!busy)show(i+1)};$('moves').appendChild(b)});
+$('pats').querySelectorAll('button').forEach((b,i)=>b.className=i==n?'on':'');show(ALG.length)}
+const PER=7,PAGES=Math.floor(PAT.length/PER)+1;
+for(let i=0;i<PAGES;i++){const d=document.createElement('div');d.className='page';$('pats').appendChild(d);$('dots').appendChild(document.createElement('i'))}
+PAT.forEach((p,n)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>pick(n);$('pats').children[Math.floor(n/PER)].appendChild(b)});
+if(!$('pats').lastChild.children.length)$('pats').lastChild.innerHTML='<div class="soon">আরও প্যাটার্ন আসছে…</div>';
+const dot7=()=>{const w=$('pats').children[0].offsetWidth+14||1,k=Math.round($('pats').scrollLeft/w);[...$('dots').children].forEach((d,i)=>d.className=i==k?'on':'')};
+$('pats').onscroll=dot7;dot7();
+let spd=1;[1,.9,.8,.7,.6,.5].forEach(v=>{const b=document.createElement('button');b.textContent=v+'x';if(v==1)b.className='on';
+b.onclick=()=>{spd=v;$('speed').querySelectorAll('button').forEach(x=>x.className=x==b?'on':'')};$('speed').appendChild(b)});
+let yaw=-35,pitch=-28,last=null;const view=()=>$('scene').style.transform='rotateX('+pitch+'deg) rotateY('+yaw+'deg)';
+$('stage').onpointerdown=e=>{last=[e.clientX,e.clientY];$('stage').setPointerCapture(e.pointerId)};
+$('stage').onpointermove=e=>{if(!last)return;yaw+=(e.clientX-last[0])*.6;pitch-=(e.clientY-last[1])*.6;last=[e.clientX,e.clientY];view()};
+$('stage').onpointerup=$('stage').onpointercancel=()=>last=null;
+function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t=='dark'?'☀️':'🌙'}
+let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+theme(saved||'dark');
+$('theme').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';theme(t);try{localStorage.setItem('theme',t)}catch(e){}};
+view();pick(0);
+</script></body></html>
