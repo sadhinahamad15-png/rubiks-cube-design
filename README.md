@@ -1,13 +1,14 @@
-# 🧩 Rubik's Cube Design
+# 🧩 Rubik's Cube Patterns
 
-আমার নিজের তৈরি একটা 3x3 রুবিক্স কিউব ডিজাইন, 3D মডেলসহ।
-*A custom 3x3 Rubik's Cube pattern with an interactive 3D guide (in Bengali).*
+3x3 রুবিক্স কিউবের প্যাটার্ন, 3D মডেলসহ।
+*3x3 Rubik's Cube patterns with an interactive 3D guide (in Bengali).*
 
 ## ✨ ফিচার / Features
 - এক ক্লিকে Light/Dark থিম
-- ৭টা প্যাটার্ন: আমার ডিজাইন, Checkerboard, Six Spots, Cube in Cube, Cube ×3, Anaconda, Superflip
+- ৭টা প্যাটার্ন: Diagonal Split, Twisted Chicken Feet, Checkerboard, Six Spots, Cube in Cube, Anaconda, Superflip
+- গতি নিয়ন্ত্রণ 0.5x – 1x (Speed control)
 - ঘুরিয়ে দেখার মতো 3D কিউব (Rotatable 3D model)
-- ১২টা চাল ধাপে ধাপে বা একটানা (Step-by-step and auto play)
+- চাল ধাপে ধাপে বা একটানা (Step-by-step and auto play)
 - ৬টা পাশের সমতল ছবি (Flat view of all faces)
 - ইন্টারনেট ছাড়াই চলে (Works offline)
 
@@ -17,7 +18,7 @@
 | Android 7.0+ | [`cube-design.apk`](cube-design.apk) | Download raw file → install |
 | Windows, iPhone, অন্যান্য | [`index.html`](index.html) | Download raw file → ব্রাউজারে খোলো |
 
-## 🔄 চাল / Algorithm
+## 🔄 Diagonal Split / Algorithm
 মেলানো কিউব থেকে শুরু: **সাদা উপরে, সবুজ সামনে**।
 
 ```
